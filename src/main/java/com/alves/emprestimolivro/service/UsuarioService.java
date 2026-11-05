@@ -4,7 +4,6 @@ import com.alves.emprestimolivro.domain.RefreshToken;
 import com.alves.emprestimolivro.domain.Usuario;
 import com.alves.emprestimolivro.domain.roles.Role;
 import com.alves.emprestimolivro.dto.request.LoginRequest;
-import com.alves.emprestimolivro.dto.request.RefreshTokenRequest;
 import com.alves.emprestimolivro.dto.request.RegisterRequest;
 import com.alves.emprestimolivro.dto.response.RefreshTokenResponse;
 import com.alves.emprestimolivro.dto.response.UsuarioResponse;
@@ -33,12 +32,12 @@ public class UsuarioService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public RefreshTokenResponse refresh(RefreshTokenRequest req) {
-        RefreshToken refreshToken = refreshTokenService.validarERotacionar(req.refreshToken());
+    public RefreshTokenResponse refresh(String refreshToken) {
+        RefreshToken refresh = refreshTokenService.validarERotacionar(refreshToken);
 
-        String s = tokenService.gerarToken(refreshToken.getUsuario().getEmail());
+        String s = tokenService.gerarToken(refresh.getUsuario().getEmail());
 
-        return new RefreshTokenResponse(s, refreshToken.getToken());
+        return new RefreshTokenResponse(s, refresh.getToken());
     }
 
     public UsuarioResponse register(RegisterRequest req) {
@@ -67,8 +66,8 @@ public class UsuarioService {
         return new RefreshTokenResponse(access, token);
     }
 
-    public void apagarPorToken(RefreshTokenRequest req) {
-        refreshTokenService.apagarPorToken(req.refreshToken());
+    public void apagarPorToken(String token) {
+        refreshTokenService.apagarPorToken(token);
     }
 
 }
