@@ -34,7 +34,8 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST, "").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/usuario/auth/refresh", "/usuario/auth/register", "/usuario/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.DELETE, "/usuario/auth/delete").authenticated()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(tokenFilter, UsernamePasswordAuthenticationFilter.class);
