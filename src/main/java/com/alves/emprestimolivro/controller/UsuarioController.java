@@ -27,7 +27,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UsuarioResponse> registrar(@RequestBody @Valid RegisterRequest req) {
+    public ResponseEntity<UsuarioResponse> register(@RequestBody @Valid RegisterRequest req) {
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.register(req));
     }
 
