@@ -34,8 +34,15 @@ public class SecurityConfig {
         http.csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+
                         .requestMatchers(HttpMethod.POST, "/usuario/auth/refresh", "/usuario/auth/register", "/usuario/auth/login").permitAll()
                         .requestMatchers(HttpMethod.DELETE, "/usuario/auth/delete").authenticated()
+
+                        .requestMatchers(HttpMethod.GET, "/emprestimo/find").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/emprestimo/create").authenticated()
+                        .requestMatchers(HttpMethod.PUT, "/emprestimo/update/{id}").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/emprestimo/delete/{id}").authenticated()
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(tokenFilter, UsernamePasswordAuthenticationFilter.class);
