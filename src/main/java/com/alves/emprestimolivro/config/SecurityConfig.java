@@ -43,6 +43,11 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/emprestimo/update/{id}").authenticated()
                         .requestMatchers(HttpMethod.DELETE, "/emprestimo/delete/{id}").authenticated()
 
+                        .requestMatchers(HttpMethod.GET,"/livro/find").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/livro/create").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/livro/update/{id}").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/livro/delete/{id}").hasRole("ADMIN")
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(tokenFilter, UsernamePasswordAuthenticationFilter.class);
