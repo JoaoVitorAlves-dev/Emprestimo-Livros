@@ -2,6 +2,7 @@ package com.alves.emprestimolivro.config;
 
 import com.alves.emprestimolivro.service.TokenService;
 import com.alves.emprestimolivro.service.UsuarioDetailsService;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -40,7 +41,7 @@ public class TokenFilter extends OncePerRequestFilter {
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
-        } catch (Exception e) {
+        } catch (JwtException | IllegalArgumentException e) {
             logger.info(e.getMessage());
         }
         filterChain.doFilter(request, response);
