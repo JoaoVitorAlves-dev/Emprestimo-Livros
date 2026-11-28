@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank;
 public record LivroRequest(
         @NotBlank String titulo,
         @NotBlank String autor,
-        @NotBlank Short isbn,
+        @NotBlank Long isbn,
         @NotBlank Long estoque
 ) {
 }

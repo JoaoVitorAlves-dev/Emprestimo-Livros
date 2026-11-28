@@ -10,7 +10,7 @@ public record EmprestimoRequest(
         @NotNull Long livroId,
         @NotNull LocalDateTime emprestadoEm,
         @NotNull LocalDateTime previstoPara,
-        @NotNull LocalDateTime devolvidoEm,
+        LocalDateTime devolvidoEm,
         @NotNull StatusEmprestimo statusEmprestimo
 ) {
 }

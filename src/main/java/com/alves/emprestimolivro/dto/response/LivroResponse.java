@@ -4,7 +4,7 @@ public record LivroResponse(
         Long id,
         String titulo,
         String autor,
-        Short isbn,
+        Long isbn,
         Long estoque
 ) {
 }

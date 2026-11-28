@@ -38,10 +38,6 @@ public class LivroService {
         Livro livro = livroRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 
-        if (!livro.getIsbn().equals(req.isbn())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "isbn diferentes.");
-        }
-
         livro.setTitulo(req.titulo());
         livro.setIsbn(req.isbn());
         livro.setEstoque(req.estoque());
@@ -51,7 +47,9 @@ public class LivroService {
     }
 
     public void delete(Long id) {
-        livroRepository.findById(id).ifPresent(livroRepository::delete);
+        Livro livro = livroRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Livro não encontrado."));
+        livroRepository.delete(livro);
     }
 
 }
