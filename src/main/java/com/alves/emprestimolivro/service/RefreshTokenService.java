@@ -16,7 +16,7 @@ import java.util.UUID;
 @Service
 public class RefreshTokenService {
 
-    @Value("${jwt.expiration.refresh.token}")
+    @Value("${api.token.expiration-days}")
     private long expiration;
 
     private final RefreshTokenRepository refreshTokenRepository;

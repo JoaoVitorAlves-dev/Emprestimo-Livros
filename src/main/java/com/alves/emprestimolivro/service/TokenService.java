@@ -17,7 +17,7 @@ public class TokenService {
     @Value("${jwt.expiration.token.access}")
     private long expiration;
 
-    @Value("${jwt.secret.key}")
+    @Value("${api.token.expiration-ms}")
     private String secret;
 
     public SecretKey getChave() {
