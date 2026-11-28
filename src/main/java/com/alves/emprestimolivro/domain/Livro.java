@@ -17,7 +17,7 @@ public class Livro {
     private String autor;
 
     @Column(name = "isbn", unique = true, nullable = false)
-    private Short isbn;
+    private Long isbn;
 
     @Column(name = "estoque", nullable = false)
     private Long estoque;
@@ -46,11 +46,11 @@ public class Livro {
         this.autor = autor;
     }
 
-    public Short getIsbn() {
+    public Long getIsbn() {
         return isbn;
     }
 
-    public void setIsbn(Short isbn) {
+    public void setIsbn(Long isbn) {
         this.isbn = isbn;
     }
 

@@ -9,5 +9,5 @@ import java.util.Optional;
 
 @Repository
 public interface LivroRepository extends JpaRepository<Livro, Long> {
-    Boolean findByIsbn(@NotBlank Short isbn);
+    Boolean findByIsbn(@NotBlank Long isbn);
 }

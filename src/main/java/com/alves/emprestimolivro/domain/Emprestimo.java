@@ -29,7 +29,7 @@ public class Emprestimo {
     @Column(name = "prevista_para", nullable = false)
     private LocalDateTime previstaPara;
 
-    @Column(name = "devolvido_em", nullable = false)
+    @Column(name = "devolvido_em")
     private LocalDateTime devolvidoEm;
 
     @Enumerated(EnumType.STRING)
